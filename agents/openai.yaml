@@ -1,0 +1,4 @@
+interface:
+  display_name: "인토레스트 디자인"
+  short_description: "카드뉴스, 썸네일, 포스터, 모션을 정해진 규칙으로 제작"
+  default_prompt: "$intorest-design 로 이 원고를 카드뉴스로 만들어 주세요."
