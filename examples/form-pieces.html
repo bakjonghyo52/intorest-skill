@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>입체 썸네일</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<style>
+/* 오프라인이면 url을 로컬 폰트 경로로 바꾼다. */
+@font-face{font-family:IntoRest;font-weight:200;src:url(https://cdn.jsdelivr.net/npm/intorest-font/fonts/woff2/IntoRest-ExtraLight.woff2) format("woff2")}
+@font-face{font-family:IntoRest;font-weight:300;src:url(https://cdn.jsdelivr.net/npm/intorest-font/fonts/woff2/IntoRest-Light.woff2) format("woff2")}
+@font-face{font-family:IntoRest;font-weight:400;src:url(https://cdn.jsdelivr.net/npm/intorest-font/fonts/woff2/IntoRest-Regular.woff2) format("woff2")}
+@font-face{font-family:IntoRest;font-weight:500;src:url(https://cdn.jsdelivr.net/npm/intorest-font/fonts/woff2/IntoRest-Medium.woff2) format("woff2")}
+@font-face{font-family:IntoRest;font-weight:600;src:url(https://cdn.jsdelivr.net/npm/intorest-font/fonts/woff2/IntoRest-SemiBold.woff2) format("woff2")}
+@font-face{font-family:IntoRestUp;font-weight:200;src:url(https://cdn.jsdelivr.net/npm/intorest-font/fonts/woff2/IntoRestUpright-ExtraLight.woff2) format("woff2")}
+@font-face{font-family:IntoRestUp;font-weight:300;src:url(https://cdn.jsdelivr.net/npm/intorest-font/fonts/woff2/IntoRestUpright-Light.woff2) format("woff2")}
+@font-face{font-family:IntoRestUp;font-weight:400;src:url(https://cdn.jsdelivr.net/npm/intorest-font/fonts/woff2/IntoRestUpright-Regular.woff2) format("woff2")}
+@font-face{font-family:IntoRestUp;font-weight:500;src:url(https://cdn.jsdelivr.net/npm/intorest-font/fonts/woff2/IntoRestUpright-Medium.woff2) format("woff2")}
+@font-face{font-family:IntoRestUp;font-weight:600;src:url(https://cdn.jsdelivr.net/npm/intorest-font/fonts/woff2/IntoRestUpright-SemiBold.woff2) format("woff2")}
+body{margin:0;min-height:100vh;display:grid;place-items:center;background:#ddd}canvas{display:block;max-width:100vw;max-height:100vh}
+</style></head><body>
+<canvas role="img"></canvas>
+<script src="../assets/form.js"></script>
+<script>
+// format: poster, thumb, card. 작은 글자(tag, sub)는 실제 원고로 바꾸고 없으면 []로 둔다.
+const piece={mood:'k600',format:'thumb',copy:['배터리','두 배'],edit:{tag:['설정 5개만 바꾸세요']}}
+const cv=document.querySelector('canvas'),z=IRForm.formats[piece.format],q=IRForm.house[piece.mood][piece.format],T=IRForm.moods[piece.mood].T,engine=IRForm.make(),opt={copy:piece.copy,edit:piece.edit}
+const size=big=>{const k=big?z.out/(piece.format==='poster'?z.h:z.w):1080/z.w;cv.width=Math.round(z.w*k);cv.height=Math.round(z.h*k)}
+const draw=(t=q.t,samples=32)=>IRForm.compose(engine,cv,piece.mood,piece.format,{...opt,t,samples})
+cv.setAttribute('aria-label',piece.copy.join(' '))
+const ready=(async()=>{if(!engine)throw Error('WebGL2를 쓸 수 없습니다.');await IRForm.fonts(piece.mood,piece.copy.join(''));await document.fonts.load('600 40px Pretendard','가나다 '+Object.values(piece.edit).flat().join(''));size();draw()})()
+window.savePNG=async()=>{await ready;window.hold=true;size(true);draw();const b=await new Promise(r=>cv.toBlob(r,'image/png'));size();draw();window.hold=false;return b}
+window.saveSVG=async()=>{await ready;return new Blob([await IRForm.svg(engine,piece.mood,piece.format,opt)],{type:'image/svg+xml'})}
+window.saveLoop=async()=>{
+ await ready;window.hold=true
+ const type=['video/mp4;codecs=avc1.640028','video/mp4','video/webm'].find(t=>MediaRecorder.isTypeSupported(t))
+ const rec=new MediaRecorder(cv.captureStream(30),{mimeType:type,videoBitsPerSecond:24e6}),parts=[];rec.ondataavailable=e=>parts.push(e.data)
+ const end=new Promise(r=>rec.onstop=r),t0=performance.now();draw(q.t,2);rec.start()
+ await new Promise(done=>{const step=now=>{const s=Math.max(0,(now-t0)/1000);draw((q.t+s/T)%1,2);s<T?requestAnimationFrame(step):done()};requestAnimationFrame(step)})
+ rec.stop();await end;window.hold=false;return new Blob(parts,{type})
+}
+if(!matchMedia('(prefers-reduced-motion: reduce)').matches)ready.then(()=>{const t0=performance.now(),step=now=>{if(!window.hold)draw((q.t+Math.max(0,now-t0)/1000/T)%1,1);requestAnimationFrame(step)};requestAnimationFrame(step)})
+</script></body></html>
