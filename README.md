@@ -52,6 +52,7 @@ git clone --depth 1 https://github.com/bakjonghyo52/intorest-skill.git .agents/s
 | [행사 포스터](references/event-poster.md) | 보는 거리로 정하는 글자 크기, 인쇄 |
 | [홈페이지](references/homepage.md) | 웹폰트 설치, 굵기별 최소 크기, 접근성 |
 | [모션그래픽](references/motion-graphics.md) | 시간, 가속, 반복 영상 |
+| [입체 인쇄 모션](references/print-motion.md) | 한글을 입체로 세워 인쇄 기법 10종으로 찍는 엔진과 표지 예제 |
 | [키네틱 모션그래픽](references/kinetic-typography.md) | 음절 단위 움직임, 박자 맞추기 |
 | [AI 영상 프롬프트](references/ai-video-prompt.md) | 상업 모션그래픽 프롬프트 마스터 가이드 29항목 |
 | [레이아웃 규칙](references/layout-rules.md) | 순서, 여백, 정렬선, 색의 비율 |

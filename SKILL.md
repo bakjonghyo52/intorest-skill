@@ -22,6 +22,7 @@ description: 인토레스트(IntoRest) 폰트로 한글 포스터, 유튜브 썸
 | 홈페이지, 웹폰트 | [homepage](references/homepage.md) |
 | 본문 서체 고르기 | [body-fonts](references/body-fonts.md) |
 | AI 영상 모델용 프롬프트 | [ai-video-prompt](references/ai-video-prompt.md) |
+| 표지의 핵심어나 그림을 입체로 | [print-motion](references/print-motion.md) |
 | 굵기에 맞는 오브젝트와 색 | [moods](references/moods.md) |
 
 AI 영상 프롬프트를 요청받으면 ai-video-prompt의 출력 규칙이 우선한다. 완성된 프롬프트 하나만 출력하고, 아래의 제작과 전달 절차는 적용하지 않는다.
@@ -30,7 +31,7 @@ AI 영상 프롬프트를 요청받으면 ai-video-prompt의 출력 규칙이 �
 
 1. [레이아웃](references/layout-examples.md)에서 규격과 예제를 고른다. 사용자 지정 크기가 우선이다. 설치된 패키지나 키트의 examples와 fonts/woff2를 먼저 찾는다. 없다면 https://github.com/bakjonghyo52/intorest-font 에서 필요한 예제와 폰트를 받는다. 외부 접근이 제한되면 사용 가능한 로컬 파일을 확인한다.
 2. [서체와 굵기](references/typography.md)에 따라 제목, 보조 정보, 장식을 분리한다. 사진이 있으면 피사체 얼굴과 제품 로고를 피해 배치한다. 생성 이미지에는 바탕과 피사체만 만들고 제목은 HTML이나 SVG text로 직접 조판한다. 수정 가능한 원본을 유지한다.
-3. [특수 효과](references/special-effects.md)는 강조할 이유가 있을 때만 사용한다. 글자와 장식이 경쟁하면 장식부터 줄인다. 여러 장은 같은 색, 정렬선, 번호 위치를 유지한다.
+3. [특수 효과](references/special-effects.md)는 강조할 이유가 있을 때만 사용한다. 표지에 힘이 필요하면 [입체 인쇄 모션](references/print-motion.md)을 먼저 검토한다. 글자와 장식이 경쟁하면 장식부터 줄인다. 여러 장은 같은 색, 정렬선, 번호 위치를 유지한다.
 
 ## 확인하고 전달한다
 
