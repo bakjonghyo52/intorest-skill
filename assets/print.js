@@ -17,11 +17,11 @@ float ink2(vec2 p){vec2 q=abs(p)-E;vec2 u=clamp(p/E*.5+.5,.003,.997);return text
 float slab(vec3 p,float h,float r){vec2 w=vec2(ink2(p.xy)+r,abs(p.z)-h+r);return min(max(w.x,w.y),0.)+length(max(w,0.))-r;}
 // K: first syllable edge, advance, baseline, slant. The cut follows the 12 degree lean of the slanted face.
 float cell(vec3 p){return clamp(floor((p.x-K.x-(p.y-K.z)*K.w)/K.y),0.,N-1.);}
-float mid(float i){return K.x+(i+.5)*K.y-K.z*K.w;}
+float mid(float i){return N<1.5?0.:K.x+(i+.5)*K.y-K.z*K.w;}
 #if TYPE
 vec3 map(vec3 p){
 #if SCENE==0
- p.xz*=rot(.24*sin(TAU*t));p.yz*=rot(-.10);p*=1.10;vec3 q=p;q.z+=.10*sin(q.x*2.2+TAU*t);vec3 m=vec3(slab(q,.13,.006)*.8,3.,p.z*3.);
+ p.xz*=rot(.24*sin(TAU*t));p.yz*=rot(-.10);p*=1.14;vec3 q=p;q.z+=.10*sin(q.x*2.2+TAU*t);vec3 m=vec3(slab(q,.13,.006)*.8,3.,p.z*3.);
  q=p;q.xy*=rot(-.24);q.yz*=rot(.22);float r=length(q.xz);vec3 g=vec3(max(abs(q.y)-.010,abs(r-1.36)-.05),2.,r*5.);m=pick(m,g);
  q.xz*=rot(TAU*t);return pick(m,vec3(length(q-vec3(1.36,0,0))-.095,1.,q.y*4.));
 #elif SCENE==1
@@ -46,7 +46,7 @@ vec3 map(vec3 p){
  float i=cell(p);p.xz*=rot(.26);p.yz*=rot(-.12);float f=ease(clamp((t-.12-i*.13)/.5,0.,1.));p.yz*=rot(3.14159*2.*f);
  return vec3(slab(p,.17,.012)*.7,abs(p.z)>.155?1.:2.,p.z*3.);
 #elif SCENE==8
- p.yz*=rot(-.24);p.xz*=rot(.34);float i=cell(p);float f=clamp(t*1.5-i*.22,0.,1.);float up=sin(3.14159*f);p.y-=.30*up*up;p.x-=mid(i);p.xz*=rot(TAU*ease(f));float c=N>1.5?abs(p.x)-K.y*.5:-9.;p.x+=mid(i);
+ p.yz*=rot(-.24);p.xz*=rot(.34);float i=cell(p);float f=clamp(t*1.5-i*.22,0.,1.);float up=sin(3.14159*f);p.y-=(N>1.5?.30:.14)*up*up;p.x-=mid(i);p.xz*=rot(N>1.5?TAU*ease(f):.30*sin(TAU*f)-.10);float c=N>1.5?abs(p.x)-K.y*.5:-9.;p.x+=mid(i);
  return vec3(max(slab(p,.20,.012),c)*.65,1.+mod(i,3.),p.y);
 #else
  float k=pow(max(0.,cos(TAU*t)),6.);p.yz*=rot(-.40+.16*sin(TAU*t));p.xz*=rot(.36*sin(TAU*t));p.xy*=rot(-.10);
