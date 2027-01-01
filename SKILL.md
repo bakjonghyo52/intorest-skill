@@ -1,6 +1,6 @@
 ---
 name: intorest-design
-description: 인토레스트(IntoRest) 폰트로 한글 포스터, 유튜브 썸네일, 카드뉴스, 릴스 커버, 발표 표지, 홈페이지, 로고, 키네틱 모션을 만들거나, 본문 서체를 고르거나, 상업 영상용 AI 프롬프트를 쓰거나, 웹폰트와 별표 효과를 적용할 때 사용한다. Use when IntoRest typography or its star effects are requested.
+description: 인토레스트(IntoRest) 한글 제목과 별 효과를 쓰거나, 포스터·썸네일·카드뉴스의 배치와 SVG 여백을 검사할 때 사용한다. 발표 표지, 웹폰트, 키네틱 타이포그래피와 영상 프롬프트도 지원한다. Korean display typography, carousel layout checks, posters, motion briefs and YouTube thumbnails.
 ---
 
 # 인토레스트로 디자인하기

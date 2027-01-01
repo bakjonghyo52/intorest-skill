@@ -1,6 +1,20 @@
-# 인토레스트 디자인 스킬
+# 인토레스트 (IntoRest) AI 디자인 스킬 · 카드뉴스·썸네일·포스터 조판과 SVG 검수
 
-AI에게 디자인을 맡길 때마다 “글자는 크게, 여백은 맞추고, 날짜는 바꾸지 말고”를 다시 설명하지 않아도 됩니다. 한 번 설치하면 Codex와 Claude Code가 매체에 맞는 가이드를 읽고, 정해진 규칙에 따라 만들고 점검합니다.
+Korean typography and layout checks for carousels, YouTube thumbnails, posters and motion briefs. Codex · Claude Code · [MIT](LICENSE)
+
+여러 장에 걸쳐 제목 시작점과 페이지 번호를 맞춰야 할 때 사용하세요. 원고를 먼저 나누고 매체별 조판 기준을 적용합니다. 한글 제목은 HTML이나 SVG의 편집 가능한 글자로 남길 수 있습니다.
+
+> $intorest-design 이 원고를 1080×1350 카드뉴스 5장으로 만들어 줘. 각 장에 근거 하나씩 배치하고 원문의 날짜와 수치는 유지해 줘. HTML 원본과 잘림·여백 검사 결과를 함께 줘.
+
+**어디까지 검사하나요?** [예제](examples/card-news.html)를 브라우저에 열고 폰트가 로드된 뒤 [카드 검사](scripts/check-cards.js)를 실행합니다. 1080×1350 SVG의 글자 크기, 여백, 대비와 쪽 번호 위치를 검사합니다. 다른 크기의 카드나 완성 PNG는 이 검사의 대상이 아닙니다. 결과의 `cards`가 예상 장수인지도 확인하세요. 문장의 사실 여부는 원문과 직접 대조합니다.
+
+**필요한 환경** — 지침은 Markdown으로 읽을 수 있습니다. 예제의 웹폰트는 CDN에서 불러옵니다. 오프라인 작업은 폰트를 따로 준비하세요. 입체 그래픽만 WebGL2가 필요합니다.
+
+[웹폰트 · npm](https://www.npmjs.com/package/intorest-font) · [설치용 서체](https://github.com/bakjonghyo52/intorest-font/releases/latest) · [디자인 키트](https://github.com/bakjonghyo52/intorest-design-kit) · [AI 스킬](https://github.com/bakjonghyo52/intorest-skill)
+
+## 설치 전 확인
+
+스킬 이름은 `intorest-design`입니다. [SKILL.md](SKILL.md)와 참조 파일을 함께 설치하세요. Claude Code는 `/intorest-design`, Codex는 `$intorest-design`으로 호출합니다. 같은 이름의 폴더가 있으면 먼저 내용을 비교하세요.
 
 ![규칙대로 만든 다섯 장짜리 카드뉴스](assets/card-news.png)
 
@@ -22,11 +36,7 @@ git clone --depth 1 https://github.com/bakjonghyo52/intorest-skill.git .claude/s
 git clone --depth 1 https://github.com/bakjonghyo52/intorest-skill.git .agents/skills/intorest-design
 ```
 
-모든 프로젝트에서 쓰려면 경로 앞에 `~/`를 붙이세요. 새 버전은 설치한 폴더에서 `git pull`로 받습니다. 팀 저장소에 함께 커밋하려면 설치한 폴더 안의 `.git` 폴더를 지우세요.
-
-설치한 뒤 새 대화를 열고 요청하세요. 이름을 직접 부르려면 Claude Code에서는 `/intorest-design`, Codex에서는 `$intorest-design`을 씁니다.
-
-> $intorest-design 로 아래 원고를 카드뉴스로 만들어 줘.
+팀에서 특정 버전을 공유하려면 [v1.2.0 ZIP](https://github.com/bakjonghyo52/intorest-skill/releases/download/v1.2.0/IntoRest-Design-Skill.zip)을 풀어 `intorest-design` 폴더 전체를 위 경로에 배치하세요.
 
 ## 설치하면 카드뉴스를 이렇게 만듭니다
 

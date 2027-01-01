@@ -1,0 +1,10 @@
+# 인토레스트 | IntoRest AI 디자인 스킬
+
+> 카드뉴스·썸네일·포스터 조판과 SVG 검수. Korean typography and layout checks for carousels, YouTube thumbnails, posters and motion briefs. Codex · Claude Code. MIT.
+
+- [Overview and requirements](https://raw.githubusercontent.com/bakjonghyo52/intorest-skill/main/README.md)
+- [Usage](https://raw.githubusercontent.com/bakjonghyo52/intorest-skill/main/SKILL.md)
+- [Interactive example](https://intorest.tech/ai-skill.html)
+- [Font family](https://github.com/bakjonghyo52/intorest-font)
+- [Companion resource](https://github.com/bakjonghyo52/intorest-design-kit)
+- [License](https://raw.githubusercontent.com/bakjonghyo52/intorest-skill/main/LICENSE)
